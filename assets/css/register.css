@@ -1,0 +1,26 @@
+/* ========================================
+   ThaiSann — Register Page Styles
+   ======================================== */
+
+/* Extend login card for register */
+.register-card {
+    max-width: 480px;
+}
+
+/* Side-by-side name fields */
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .form-row {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+}

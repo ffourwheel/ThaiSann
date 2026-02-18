@@ -1,0 +1,390 @@
+/* ========================================
+   ThaiSann — Shop Page Styles
+   ======================================== */
+
+/* ---------- Shop Page Layout ---------- */
+.shop-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #faf9f7;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Override header for shop page */
+.shop-page .header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #555;
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: #2a2a2a;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #1a1a1a;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ---------- Shop Hero Banner ---------- */
+.shop-hero {
+    position: relative;
+    width: 100%;
+    padding: 5rem 2rem 4rem;
+    background-image: url('../images/wallpaper.png');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.shop-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.shop-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.shop-hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.shop-hero-subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.1rem;
+    color: #666;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- Category Filters ---------- */
+.shop-filters {
+    padding: 2rem 2rem 0.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.filter-container {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-btn {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 0.55rem 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50px;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: #2a2a2a;
+    color: #1a1a1a;
+}
+
+.filter-btn.active {
+    background: #2a2a2a;
+    color: #f5f5f5;
+    border-color: #2a2a2a;
+}
+
+/* ---------- Product Grid ---------- */
+.shop-products {
+    padding: 2rem;
+    flex: 1;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Product Card ---------- */
+.product-card {
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Image */
+.product-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #f8f7f5 0%, #eeedeb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image-placeholder {
+    width: 80px;
+    height: 80px;
+    color: var(--accent, #999);
+    opacity: 0.6;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.product-card:hover .product-image-placeholder {
+    opacity: 0.9;
+    transform: scale(1.1);
+}
+
+/* Badge */
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    background: #2a2a2a;
+    color: #f5f5f5;
+    border-radius: 50px;
+}
+
+.product-badge.bestseller {
+    background: #8b6914;
+}
+
+/* Product Info */
+.product-info {
+    padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.product-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.2rem;
+}
+
+.product-name-en {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.3px;
+}
+
+.product-price {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #2a2a2a;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- Footer ---------- */
+.shop-footer {
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 3rem 2rem 2rem;
+    margin-top: 3rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    height: 40px;
+    width: auto;
+    filter: invert(1) brightness(2);
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links a {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.95rem;
+    color: #999;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-copy {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.8rem;
+    color: #555;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.5rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .shop-hero-title {
+        font-size: 2rem;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-link {
+        font-size: 1rem;
+    }
+
+    .shop-page .header .logo-ornament {
+        width: 60px;
+        height: 60px;
+    }
+
+    .shop-page .header .brand-name img {
+        height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .shop-hero {
+        padding: 3rem 1rem 2.5rem;
+    }
+
+    .shop-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .product-info {
+        padding: 0.75rem;
+    }
+
+    .product-name {
+        font-size: 0.9rem;
+    }
+
+    .product-price {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Add to Cart Button (Shop Overlay) ---------- */
+.shop-add-btn {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.product-card:hover .shop-add-btn {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.shop-add-btn:hover {
+    background: #c9a45c;
+    transform: translateX(-50%) translateY(-2px);
+}

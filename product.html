@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <!-- ========== Meta ========== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ThaiSann — Product Detail" />
+    <title>ThaiSann — Product</title>
+
+    <!-- ========== Styles ========== -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/shop.css" />
+    <link rel="stylesheet" href="assets/css/shop.css" />
+    <link rel="stylesheet" href="assets/css/product.css" />
+    <link rel="stylesheet" href="assets/css/cart.css" />
+</head>
+
+<body>
+    <!-- ===========================
+       PRODUCT DETAIL PAGE
+       =========================== -->
+    <div class="shop-page" id="product-page">
+
+        <!-- -------- Header / Navbar -------- -->
+        <header class="header" id="header">
+            <div class="logo-ornament" aria-label="ThaiSann Logo">
+                <img src="assets/images/Logo.png" alt="Thai ornament pattern" />
+            </div>
+            <a href="index.html" class="brand-name">
+                <img src="assets/images/ThaiSann.png" alt="ThaiSann" />
+            </a>
+            <nav class="nav-links">
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="login.html" class="nav-link">Login</a>
+            </nav>
+            <div class="cart-icon-container" id="cart-icon-btn">
+                <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M9 20C9 21.1046 8.10457 22 7 22C5.89543 22 5 21.1046 5 20C5 18.8954 5.89543 18 7 18C8.10457 18 9 18.8954 9 20Z"
+                        fill="currentColor" />
+                    <path
+                        d="M20 20C20 21.1046 19.105 22 18 22C16.895 22 16 21.1046 16 20C16 18.8954 16.895 18 18 18C19.105 18 20 18.8954 20 20Z"
+                        fill="currentColor" />
+                    <path
+                        d="M1 1H4L6.68 14.39C6.77144 14.8504 7.02191 15.264 7.38755 15.5583C7.75318 15.8526 8.2107 16.009 8.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="cart-count" id="cart-count" style="display: none;">0</div>
+            </div>
+        </header>
+        <!-- -------- /Header -------- -->
+
+        <!-- -------- Breadcrumb -------- -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="shop.html">Shop</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current" id="breadcrumb-name">สร้อยคอเงินลายดอกบัว</span>
+        </nav>
+
+        <!-- -------- Product Detail -------- -->
+        <section class="product-detail" id="product-detail">
+
+            <!-- Product Image -->
+            <div class="product-detail-image">
+                <div class="product-image-large" id="product-image">
+                    <div class="product-image-placeholder silverware-icon" style="width:120px; height:120px;">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="30" r="18" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M32 48 L40 72 L48 48" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <circle cx="40" cy="30" r="8" stroke="currentColor" stroke-width="1" opacity="0.5" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-detail-info">
+                <span class="product-detail-category" id="product-category">Silverware</span>
+                <h1 class="product-detail-name" id="product-name-th">สร้อยคอเงินลายดอกบัว</h1>
+                <p class="product-detail-name-en" id="product-name-en">Lotus Silver Necklace</p>
+                <p class="product-detail-price" id="product-price">฿2,450</p>
+
+                <div class="product-detail-divider"></div>
+
+                <div class="product-detail-description">
+                    <h3>รายละเอียดสินค้า</h3>
+                    <p id="product-desc">
+                        สร้อยคอเงินแท้ 925 ออกแบบด้วยลวดลายดอกบัวสไตล์ไทยประยุกต์
+                        ผลิตด้วยฝีมือช่างเงินชาวเขาทางภาคเหนือ แกะสลักลายอย่างประณีต
+                        เหมาะสำหรับใส่ในชีวิตประจำวันหรือโอกาสพิเศษ
+                    </p>
+                </div>
+
+                <div class="product-detail-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">วัสดุ</span>
+                        <span class="spec-value" id="spec-material">เงินแท้ 925</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">แหล่งผลิต</span>
+                        <span class="spec-value" id="spec-origin">เชียงใหม่</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">ความยาว</span>
+                        <span class="spec-value" id="spec-size">45 cm</span>
+                    </div>
+                </div>
+
+                <div class="product-detail-actions">
+                    <div class="quantity-control">
+                        <button class="qty-btn" id="qty-minus">−</button>
+                        <span class="qty-value" id="qty-value">1</span>
+                        <button class="qty-btn" id="qty-plus">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" id="add-to-cart" data-id="1" data-name="Lotus Silver Necklace"
+                        data-price="2450">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- -------- Related Products -------- -->
+        <section class="related-products">
+            <h2 class="related-title">You May Also Like</h2>
+            <div class="related-grid">
+
+                <a href="product.html?id=2" class="product-card" data-category="silverware">
+                    <div class="product-image" style="--accent: #b8b8b8;">
+                        <div class="product-image-placeholder silverware-icon">
+                            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="30" cy="40" r="10" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="50" cy="40" r="10" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">ต่างหูเงินลายไทย</h3>
+                        <p class="product-name-en">Thai Pattern Silver Earrings</p>
+                        <p class="product-price">฿1,280</p>
+                    </div>
+                </a>
+
+                <a href="product.html?id=6" class="product-card" data-category="accessories">
+                    <div class="product-image" style="--accent: #9e8c6c;">
+                        <div class="product-image-placeholder accessories-icon">
+                            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="40" cy="38" rx="22" ry="8" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M18 38 Q18 60 40 65 Q62 60 62 38" stroke="currentColor" stroke-width="1.5"
+                                    fill="none" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">กำไลข้อมือเงินโบราณ</h3>
+                        <p class="product-name-en">Antique Silver Bangle</p>
+                        <p class="product-price">฿2,100</p>
+                    </div>
+                </a>
+
+                <a href="product.html?id=3" class="product-card" data-category="silverware">
+                    <div class="product-image" style="--accent: #d4d4d4;">
+                        <div class="product-image-placeholder silverware-icon">
+                            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="40" cy="40" r="16" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="40" cy="40" r="10" stroke="currentColor" stroke-width="1" />
+                                <circle cx="40" cy="40" r="4" fill="currentColor" opacity="0.3" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">แหวนเงินแกะสลัก</h3>
+                        <p class="product-name-en">Engraved Silver Ring</p>
+                        <p class="product-price">฿1,890</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- -------- Footer -------- -->
+        <footer class="shop-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/images/ThaiSann.png" alt="ThaiSann" class="footer-logo" />
+                    <p class="footer-tagline">เครื่องเงินและแฟชั่นภูมิปัญญาไทย</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <p class="footer-copy">&copy; 2026 ThaiSann. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ========== Scripts ========== -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/product.js"></script>
+</body>
+
+</html>

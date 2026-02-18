@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThaiSann — Checkout</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/cart.css" />
+    <style>
+        .checkout-page {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .checkout-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .order-summary {
+            background: #faf9f7;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            color: #1a1a1a;
+        }
+
+        .payment-qr {
+            text-align: center;
+            margin-top: 2rem;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .payment-qr img {
+            max-width: 200px;
+            margin-bottom: 1rem;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .confirm-btn:hover {
+            background: #333;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-page {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo-ornament">
+            <img src="assets/images/Logo.png" alt="Logo" />
+        </div>
+        <a href="index.html" class="brand-name">
+            <img src="assets/images/ThaiSann.png" alt="ThaiSann" />
+        </a>
+        <div style="width: 72px;"></div>
+    </header>
+
+    <div class="checkout-page">
+
+        <!-- Shipping Form -->
+        <div class="checkout-section">
+            <h2>Shipping Address</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="081-234-5678">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="address" rows="3" required placeholder="123 Street..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Postal Code</label>
+                    <input type="text" id="zip" required placeholder="10200">
+                </div>
+            </form>
+        </div>
+
+        <!-- Order Summary & Payment -->
+        <div class="checkout-section order-summary">
+            <h2>Order Summary</h2>
+            <div id="checkout-items">
+                <!-- Items injected by JS -->
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span id="checkout-total">฿0</span>
+            </div>
+
+            <div class="payment-qr">
+                <h3>Payment via QR Code</h3>
+                <p>Scan to pay</p>
+                <!-- QR Code Placeholder -->
+                <img src="assets/images/QR.jpg" alt="QR Code Payment"
+                    onerror="this.src='assets/images/Logo.png'; this.style.opacity='0.5';" />
+                <p style="font-size: 0.9rem; color: #666;">(PromptPay / Mobile Banking)</p>
+            </div>
+
+            <button class="confirm-btn" id="confirm-order">Confirm Order & Pay</button>
+        </div>
+
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const itemsContainer = document.getElementById('checkout-items');
+            const totalEl = document.getElementById('checkout-total');
+
+            // Render Items
+            if (cart.items.length === 0) {
+                itemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+                document.getElementById('confirm-order').disabled = true;
+            } else {
+                itemsContainer.innerHTML = cart.items.map(item => `
+          <div class="summary-item">
+            <span>${item.name} x ${item.quantity}</span>
+            <span>฿${(item.price * item.quantity).toLocaleString()}</span>
+          </div>
+        `).join('');
+
+                totalEl.textContent = `฿${cart.getTotal().toLocaleString()}`;
+            }
+
+            // Handle Confirm
+            document.getElementById('confirm-order').addEventListener('click', async () => {
+                const form = document.getElementById('checkout-form');
+                if (form.checkValidity()) {
+                    const confirmBtn = document.getElementById('confirm-order');
+                    confirmBtn.disabled = true;
+                    confirmBtn.textContent = 'Processing...';
+
+                    // Prepare Data
+                    const orderData = {
+                        customerName: document.getElementById('name').value,
+                        customerPhone: document.getElementById('phone').value,
+                        customerAddress: document.getElementById('address').value + ' ' + document.getElementById('zip').value,
+                        items: cart.items,
+                        totalPrice: cart.getTotal()
+                    };
+
+                    try {
+                        const res = await fetch('/api/orders', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(orderData)
+                        });
+
+                        if (res.ok) {
+                            const result = await res.json();
+                            alert(`Thank you! Order #${result.orderId} placed successfully.`);
+                            cart.clear();
+                            window.location.href = 'index.html';
+                        } else {
+                            throw new Error('Order failed');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert('Failed to place order. Please try again.');
+                        confirmBtn.disabled = false;
+                        confirmBtn.textContent = 'Confirm Order & Pay';
+                    }
+                } else {
+                    form.reportValidity();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

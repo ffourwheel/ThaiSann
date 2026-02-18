@@ -1,0 +1,187 @@
+/* ========================================
+   ThaiSann — Landing Page Styles
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:wght@300;400;500&display=swap');
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    /* height: 100%; */
+    /* overflow: hidden; */
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+body {
+    height: 100vh;
+    background-image: url('../images/wallpaper.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Subtle overlay to soften background slightly */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+.header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 2rem;
+}
+
+/* --- Logo Ornament (left) --- */
+.logo-ornament {
+    width: 175px;
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-ornament img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.logo-ornament:hover img {
+    opacity: 1;
+}
+
+/* --- Brand Name (center) --- */
+.brand-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.brand-name img {
+    height: 175px;
+    width: auto;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+.brand-name:hover img {
+    opacity: 0.7;
+}
+
+/* --- Login Link (right) --- */
+.login-link {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #2a2a2a;
+    text-decoration: none;
+    letter-spacing: 2px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.login-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #2a2a2a;
+    transition: width 0.35s ease;
+}
+
+.login-link:hover {
+    color: #111;
+}
+
+.login-link:hover::after {
+    width: 100%;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .header {
+        padding: 1.5rem 1.5rem;
+    }
+
+    .brand-name {
+        font-size: 1.6rem;
+    }
+
+    .login-link {
+        font-size: 1rem;
+    }
+
+    .logo-ornament {
+        width: 76px;
+        height: 76px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem 1rem;
+    }
+
+    .brand-name {
+        font-size: 1.3rem;
+    }
+
+    .login-link {
+        font-size: 0.9rem;
+    }
+
+    .logo-ornament {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* --- Header Actions --- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.shop-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.shop-btn:hover {
+    background: #1a1a1a;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

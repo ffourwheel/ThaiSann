@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <!-- ========== Meta ========== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ThaiSann — Create your account." />
+    <title>ThaiSann — Register</title>
+
+    <!-- ========== Styles ========== -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/login.css" />
+    <link rel="stylesheet" href="assets/css/register.css" />
+</head>
+
+<body>
+    <!-- ===========================
+       REGISTER PAGE
+       =========================== -->
+    <section class="login-page" id="register-page">
+
+        <!-- -------- Header / Navbar -------- -->
+        <header class="header" id="header">
+            <div class="logo-ornament" aria-label="ThaiSann Logo">
+                <img src="assets/images/Logo.png" alt="Thai ornament pattern" />
+            </div>
+            <a href="index.html" class="brand-name">
+                <img src="assets/images/ThaiSann.png" alt="ThaiSann" />
+            </a>
+            <div style="width: 72px;"></div>
+        </header>
+        <!-- -------- /Header -------- -->
+
+        <!-- -------- Register Card -------- -->
+        <div class="login-container">
+            <div class="login-card register-card">
+
+                <!-- Card Header -->
+                <div class="login-card-header">
+                    <div class="login-logo">
+                        <img src="assets/images/Logo.png" alt="ThaiSann Logo" />
+                    </div>
+                    <h2 class="login-title">Create Account</h2>
+                    <p class="login-subtitle">Join ThaiSann and discover Thai craftsmanship</p>
+                </div>
+
+                <!-- Register Form -->
+                <form class="login-form" id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="firstName" placeholder="ชื่อ" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="lastName" placeholder="นามสกุล" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" name="email" placeholder="your@email.com" required
+                            autocomplete="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" name="password" placeholder="At least 8 characters"
+                            required minlength="8" autocomplete="new-password" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirmPassword"
+                            placeholder="Confirm your password" required minlength="8" autocomplete="new-password" />
+                    </div>
+
+                    <button type="submit" class="login-btn" id="register-btn">
+                        Create Account
+                    </button>
+                </form>
+
+                <!-- Card Footer -->
+                <div class="login-card-footer">
+                    <p>Already have an account? <a href="login.html" class="signup-link">Sign in</a></p>
+                </div>
+
+            </div>
+        </div>
+        <!-- -------- /Register Card -------- -->
+
+    </section>
+
+    <!-- ========== Scripts ========== -->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

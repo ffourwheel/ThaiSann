@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Database (Generated on run)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# User Uploads (Keep the folder, ignore specific files if needed, but for now ignore contents)
+assets/images/uploads/*
+!assets/images/uploads/.gitkeep
+
+# Environment variables
+.env
